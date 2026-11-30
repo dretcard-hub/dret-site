@@ -616,6 +616,7 @@ function mkDownload(p){
     out.toBlob(async function(blob){
       p.draw(true);
       if(!blob){msg("Could not create the file. Please try again.");return;}
+      if(window.gtag)gtag("event","card_download",{card_name:p.prefix});
       var slug=($(p.nameId).value||"card").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"card";
       var name=p.prefix+"-"+slug+".png",dl=null;
       try{dl=window.claude?await window.claude.use("downloads"):null;}catch(e){dl=null;}
@@ -826,6 +827,7 @@ function tvaSide(which){
 }
 function toBlob(k,type,q){return new Promise(function(res){k.toBlob(res,type,q);});}
 async function saveFile(blob,name){
+  if(window.gtag)gtag("event","card_download",{card_name:name.replace(/\.[a-z]+$/,"")});
   var dl=null;try{dl=window.claude?await window.claude.use("downloads"):null;}catch(e){dl=null;}
   if(dl){await dl.save({filename:name,data:blob});return;}
   var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
