@@ -157,6 +157,7 @@ html.sky body{position:relative!important}
 @keyframes hflap{from{transform:scaleY(.5)}to{transform:scaleY(1.1)}}
 @media (prefers-reduced-motion:reduce){.hcloud,.hbird,.hbird path{animation:none}}
 canvas.bkprev{width:100%;height:auto;display:block;border-radius:10px;margin-top:10px;box-shadow:0 6px 16px rgba(20,60,100,.18)}
+img.upthumb{display:block;max-width:200px;max-height:130px;border-radius:8px;margin:10px 0 4px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 </style>
 
 <meta name="description" content="DRET is a free card maker. Pick a card design, add your own photo and details, and download a high-quality PNG or PDF. No sign-up needed.">
@@ -286,10 +287,19 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Back side</h2>
-          <p class="note">Your download includes a second PNG for the back. You can change the text and the colour.</p>
+          <p class="note">Your download includes a second PNG for the back. Upload your photo, change the text, or change the colour.</p>
+          <input type="file" id="tb_file" accept="image/jpeg,image/png,image/webp" aria-label="Upload back photo">
+          <div id="tb_adj" hidden>
+            <label for="tb_zoom" style="margin-top:12px">Zoom</label><input type="range" id="tb_zoom" min="100" max="300" value="100">
+            <label for="tb_px">Move left / right</label><input type="range" id="tb_px" min="0" max="100" value="50">
+            <label for="tb_py">Move up / down</label><input type="range" id="tb_py" min="0" max="100" value="35">
+            <div class="btns"><button class="b alt" id="tb_rm" type="button">Remove photo</button></div>
+          </div>
+          <p id="tb_msg" role="status" aria-live="polite" style="min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <div class="fields"><div><label for="tb_t">Back text (max 40)</label><input type="text" id="tb_t" maxlength="40" value="Made for the obsessed" autocomplete="off"></div></div>
+          <div class="btns"><button class="b alt" type="button" id="tb_spk" aria-pressed="true">Sparkle overlay: On</button></div>
           <div class="sw" id="tb_sw"></div>
-          <canvas class="bkprev" id="tb_cv" width="800" height="505" role="img" aria-label="Back design preview"></canvas>
+          <canvas class="bkprev" id="tb_cv" width="1600" height="505" role="img" aria-label="Back design preview"></canvas>
         </div>
         <div class="panel">
           <h2>Download</h2>
@@ -335,10 +345,19 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Back side</h2>
-          <p class="note">Your download includes a second PNG for the back. You can change the text and the colour.</p>
+          <p class="note">Your download includes a second PNG for the back. Upload your photo, change the text, or change the colour.</p>
+          <input type="file" id="fb_file" accept="image/jpeg,image/png,image/webp" aria-label="Upload back photo">
+          <div id="fb_adj" hidden>
+            <label for="fb_zoom" style="margin-top:12px">Zoom</label><input type="range" id="fb_zoom" min="100" max="300" value="100">
+            <label for="fb_px">Move left / right</label><input type="range" id="fb_px" min="0" max="100" value="50">
+            <label for="fb_py">Move up / down</label><input type="range" id="fb_py" min="0" max="100" value="35">
+            <div class="btns"><button class="b alt" id="fb_rm" type="button">Remove photo</button></div>
+          </div>
+          <p id="fb_msg" role="status" aria-live="polite" style="min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <div class="fields"><div><label for="fb_t">Back text (max 40)</label><input type="text" id="fb_t" maxlength="40" value="Made for the obsessed" autocomplete="off"></div></div>
+          <div class="btns"><button class="b alt" type="button" id="fb_spk" aria-pressed="true">Sparkle overlay: On</button></div>
           <div class="sw" id="fb_sw"></div>
-          <canvas class="bkprev" id="fb_cv" width="800" height="505" role="img" aria-label="Back design preview"></canvas>
+          <canvas class="bkprev" id="fb_cv" width="1600" height="505" role="img" aria-label="Back design preview"></canvas>
         </div>
         <div class="panel">
           <h2>Download</h2>
@@ -411,10 +430,19 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Back side</h2>
-          <p class="note">Your download includes a second PNG for the back. The back uses this card's colour.</p>
+          <p class="note">Your download includes a second PNG for the back. Upload your photo and change the text. The colour is fixed to this card.</p>
+          <input type="file" id="fcb_file" accept="image/jpeg,image/png,image/webp" aria-label="Upload back photo">
+          <div id="fcb_adj" hidden>
+            <label for="fcb_zoom" style="margin-top:12px">Zoom</label><input type="range" id="fcb_zoom" min="100" max="300" value="100">
+            <label for="fcb_px">Move left / right</label><input type="range" id="fcb_px" min="0" max="100" value="50">
+            <label for="fcb_py">Move up / down</label><input type="range" id="fcb_py" min="0" max="100" value="35">
+            <div class="btns"><button class="b alt" id="fcb_rm" type="button">Remove photo</button></div>
+          </div>
+          <p id="fcb_msg" role="status" aria-live="polite" style="min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <div class="fields"><div><label for="fcb_t">Back text (max 40)</label><input type="text" id="fcb_t" maxlength="40" value="Made for the obsessed" autocomplete="off"></div></div>
+          <div class="btns"><button class="b alt" type="button" id="fcb_spk" aria-pressed="true">Sparkle overlay: On</button></div>
           <div class="sw" id="fcb_sw"></div>
-          <canvas class="bkprev" id="fcb_cv" width="800" height="505" role="img" aria-label="Back design preview"></canvas>
+          <canvas class="bkprev" id="fcb_cv" width="1600" height="505" role="img" aria-label="Back design preview"></canvas>
         </div>
         <div class="panel">
           <h2>Download</h2>
@@ -461,10 +489,19 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Back side</h2>
-          <p class="note">Your download includes a second PNG for the back. You can change the text and the colour.</p>
+          <p class="note">Your download includes a second PNG for the back. Upload your photo, change the text, or change the colour.</p>
+          <input type="file" id="bpb_file" accept="image/jpeg,image/png,image/webp" aria-label="Upload back photo">
+          <div id="bpb_adj" hidden>
+            <label for="bpb_zoom" style="margin-top:12px">Zoom</label><input type="range" id="bpb_zoom" min="100" max="300" value="100">
+            <label for="bpb_px">Move left / right</label><input type="range" id="bpb_px" min="0" max="100" value="50">
+            <label for="bpb_py">Move up / down</label><input type="range" id="bpb_py" min="0" max="100" value="35">
+            <div class="btns"><button class="b alt" id="bpb_rm" type="button">Remove photo</button></div>
+          </div>
+          <p id="bpb_msg" role="status" aria-live="polite" style="min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <div class="fields"><div><label for="bpb_t">Back text (max 40)</label><input type="text" id="bpb_t" maxlength="40" value="Made for the obsessed" autocomplete="off"></div></div>
+          <div class="btns"><button class="b alt" type="button" id="bpb_spk" aria-pressed="true">Sparkle overlay: On</button></div>
           <div class="sw" id="bpb_sw"></div>
-          <canvas class="bkprev" id="bpb_cv" width="800" height="505" role="img" aria-label="Back design preview"></canvas>
+          <canvas class="bkprev" id="bpb_cv" width="1600" height="505" role="img" aria-label="Back design preview"></canvas>
         </div>
         <div class="panel">
           <h2>Download</h2>
@@ -502,10 +539,19 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Back side</h2>
-          <p class="note">Your download includes a second PNG for the back. You can change the text and the colour.</p>
+          <p class="note">Your download includes a second PNG for the back. Upload your photo, change the text, or change the colour.</p>
+          <input type="file" id="dnb_file" accept="image/jpeg,image/png,image/webp" aria-label="Upload back photo">
+          <div id="dnb_adj" hidden>
+            <label for="dnb_zoom" style="margin-top:12px">Zoom</label><input type="range" id="dnb_zoom" min="100" max="300" value="100">
+            <label for="dnb_px">Move left / right</label><input type="range" id="dnb_px" min="0" max="100" value="50">
+            <label for="dnb_py">Move up / down</label><input type="range" id="dnb_py" min="0" max="100" value="35">
+            <div class="btns"><button class="b alt" id="dnb_rm" type="button">Remove photo</button></div>
+          </div>
+          <p id="dnb_msg" role="status" aria-live="polite" style="min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <div class="fields"><div><label for="dnb_t">Back text (max 40)</label><input type="text" id="dnb_t" maxlength="40" value="Made for the obsessed" autocomplete="off"></div></div>
+          <div class="btns"><button class="b alt" type="button" id="dnb_spk" aria-pressed="true">Sparkle overlay: On</button></div>
           <div class="sw" id="dnb_sw"></div>
-          <canvas class="bkprev" id="dnb_cv" width="800" height="505" role="img" aria-label="Back design preview"></canvas>
+          <canvas class="bkprev" id="dnb_cv" width="1600" height="505" role="img" aria-label="Back design preview"></canvas>
         </div>
         <div class="panel">
           <h2>Download</h2>
@@ -603,7 +649,7 @@ l.parentNode.insertBefore(s, l);
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
-function load(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i);};i.onerror=rej;i.src=src;});}
+function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i);};i.onerror=function(){console.warn("image failed to load");res(null);};i.src=src;});}
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
 
 /* ---------- shared helpers ---------- */
@@ -621,30 +667,45 @@ function mkSwatches(box,list,onPick){
   return {set:function(i){cur=i;mark();},get:function(){return cur;}};
 }
 function mkPhoto(p){
-  var st={img:null},file=$(p.file),adj=$(p.adj);
-  function msg(s){$(p.msg).textContent=s;}
+  var st={img:null,name:""},file=$(p.file),adj=$(p.adj),msgEl=$(p.msg);
+  var thumb=document.createElement("img");thumb.alt="Your uploaded photo";thumb.className="upthumb";thumb.hidden=true;
+  file.insertAdjacentElement("afterend",thumb);
+  var NONE="No photo uploaded yet. Choose a JPG, PNG or WEBP photo above.";
+  function msg(s){if(msgEl)msgEl.textContent=s;}
+  msg(NONE);
   file.addEventListener("change",function(e){
     var f=e.target.files&&e.target.files[0];if(!f)return;
-    if(["image/jpeg","image/png","image/webp"].indexOf(f.type)<0){msg("Please choose a JPG, PNG or WEBP photo.");e.target.value="";return;}
-    if(f.size>8*1024*1024){msg("Photo is too big. Please use a photo under 8 MB.");e.target.value="";return;}
-    var url=URL.createObjectURL(f),im=new Image();
-    im.onload=function(){
-      URL.revokeObjectURL(url);
-      if(im.width*im.height>50e6){msg("Photo resolution is too high. Please use a smaller photo.");return;}
-      st.img=im;adj.hidden=false;$(p.zoom).value=100;$(p.px).value=50;$(p.py).value=35;msg("Photo added.");p.redraw();
+    var okType=/^image\/(jpeg|png|webp)$/i.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+    if(!okType){msg("That file is not a JPG, PNG or WEBP photo ("+f.name+"). Please choose another.");e.target.value="";return;}
+    if(f.size>8*1024*1024){msg("This photo is over 8 MB. Please choose a smaller photo.");e.target.value="";return;}
+    msg("Reading "+f.name+" ...");
+    var rd=new FileReader();
+    rd.onerror=function(){msg("Could not read "+f.name+". Please try another photo.");};
+    rd.onload=function(){
+      var im=new Image();
+      im.onerror=function(){msg("Could not open "+f.name+". Please save it as a JPG or PNG and try again.");};
+      im.onload=function(){
+        if(im.width*im.height>50e6){msg("This photo is too large. Please use a smaller photo.");return;}
+        st.img=im;st.name=f.name;
+        thumb.src=rd.result;thumb.hidden=false;adj.hidden=false;
+        $(p.zoom).value=100;$(p.px).value=50;$(p.py).value=35;
+        msg("Uploaded: "+f.name+" ("+im.width+" x "+im.height+" px). Use the sliders below to arrange it.");
+        p.redraw();
+      };
+      im.src=rd.result;
     };
-    im.onerror=function(){URL.revokeObjectURL(url);msg("This file could not be read as a photo.");};
-    im.src=url;
+    rd.readAsDataURL(f);
   });
-  $(p.rm).addEventListener("click",function(){st.reset();msg("");p.redraw();});
+  $(p.rm).addEventListener("click",function(){st.reset();p.redraw();});
   [p.zoom,p.px,p.py].forEach(function(id){$(id).addEventListener("input",p.redraw);});
-  st.reset=function(){st.img=null;file.value="";adj.hidden=true;};
+  st.reset=function(){st.img=null;st.name="";file.value="";thumb.hidden=true;thumb.removeAttribute("src");adj.hidden=true;msg(NONE);};
   st.view=function(){return{img:st.img,z:$(p.zoom).value/100,px:+$(p.px).value,py:+$(p.py).value};};
   return st;
 }
+
 function mkDownload(p){
   $(p.btn).addEventListener("click",function(){
-    if(!p.ready())return;
+    if(!p.ready()){$(p.msg).textContent="The card is still loading. Please wait a few seconds and try again. If it keeps happening, reload the page.";return;}
     var msg=function(s){$(p.msg).textContent=s;};
     p.draw(false);
     var out=$(p.cv);
@@ -713,7 +774,7 @@ function renderT(){if(ready&&!$("v-editor").hidden)drawT(c,topts(true));}
 var tsw=mkSwatches($("sw"),TB,function(i){tcur=i;renderT();});
 ["f_name","f_dob","f_place"].forEach(function(id){$(id).addEventListener("input",renderT);});
 $("reset").addEventListener("click",function(){["f_name","f_dob","f_place"].forEach(function(i){$(i).value="";});tPhoto.reset();tcur=0;tsw.set(0);$("msg").textContent="";renderT();});
-mkDownload({btn:"dl",cv:"cv",msg:"msg",nameId:"f_name",prefix:"license-of-travel",back:mkBack({id:"tb",pal:[["Red","#c0192a"],["Cream","#efe2c4"],["Rose","#e9b9c2"],["Mint","#bfe3cb"],["Lilac","#d9cdee"]]}),crop:[8, 9, 1582, 997],ready:function(){return ready;},draw:function(h){drawT(c,topts(h));}});
+mkDownload({btn:"dl",cv:"cv",msg:"msg",nameId:"f_name",prefix:"license-of-travel",back:mkBack({front:"cv",id:"tb",pal:[["Red","#c0192a"],["Cream","#efe2c4"],["Rose","#e9b9c2"],["Mint","#bfe3cb"],["Lilac","#d9cdee"]]}),crop:[8, 9, 1582, 997],ready:function(){return ready;},draw:function(h){drawT(c,topts(h));}});
 
 /* ================= CARD 2: License to Flirt ================= */
 var FW=1580,FH=937,TF=[1.28,0,-0.028672,1.28,-192.708608,-186.88],OV={x:123,y:143},fmask=null,tmask=null;
@@ -809,7 +870,7 @@ fdefaults();
 var fsw=mkSwatches($("fl_sw"),FB,function(i){fcur=i;renderF();});
 Object.keys(FIDS).forEach(function(k){$(FIDS[k]).addEventListener("input",renderF);});
 $("fl_reset").addEventListener("click",function(){fdefaults();fPhoto.reset();fcur=0;fsw.set(0);$("fl_msg").textContent="";renderF();});
-mkDownload({btn:"fl_dl",cv:"fl_cv",msg:"fl_msg",nameId:"fl_name",prefix:"license-to-flirt",back:mkBack({id:"fb",pal:[["Red","#c0192a"],["Burgundy","#7d1d3f"],["Sky","#2f6fb8"],["Mint","#2f8a5d"],["Lilac","#6a3f9c"]]}),ready:function(){return ready;},draw:function(h){drawF(fc,fopts(h));}});
+mkDownload({btn:"fl_dl",cv:"fl_cv",msg:"fl_msg",nameId:"fl_name",prefix:"license-to-flirt",back:mkBack({front:"fl_cv",id:"fb",pal:[["Red","#c0192a"],["Burgundy","#7d1d3f"],["Sky","#2f6fb8"],["Mint","#2f8a5d"],["Lilac","#6a3f9c"]]}),ready:function(){return ready;},draw:function(h){drawF(fc,fopts(h));}});
 
 
 /* ================= CARD 3: TVA Card (front + back, print quality) ================= */
@@ -998,7 +1059,7 @@ function fcopts(h){var p=fcPhoto.view();return{bg:fcBase,img:p.img,z:p.z,px:p.px
 function renderFC(){if(ready&&!$("v-fc").hidden)drawFC(fcx,fcopts(true));}
 ["fc_last","fc_first","fc_age"].forEach(function(id){$(id).addEventListener("input",renderFC);});
 $("fc_age").addEventListener("input",function(e){e.target.value=e.target.value.replace(/\D/g,"").slice(0,3);});
-mkDownload({btn:"fc_dl",cv:"fc_cv",msg:"fc_msg",nameId:"fc_last",prefix:"fight-club-card",back:mkBack({id:"fcb",locked:"#95e8cc"}),ready:function(){return ready;},draw:function(h){drawFC(fcx,fcopts(h));}});
+mkDownload({btn:"fc_dl",cv:"fc_cv",msg:"fc_msg",nameId:"fc_last",prefix:"fight-club",back:mkBack({front:"fc_cv",id:"fcb",locked:"#95e8cc"}),ready:function(){return ready;},draw:function(h){drawFC(fcx,fcopts(h));}});
 
 
 /* ================= CARD 5: University ID (transparent PNG) ================= */
@@ -1066,7 +1127,7 @@ $("bp_sig").addEventListener("change",function(e){
   im.src=url;
 });
 $("bp_sigrm").addEventListener("click",function(){bpSig=null;$("bp_sig").value="";$("bp_msg").textContent="";renderBP();});
-mkDownload({btn:"bp_dl",cv:"bp_cv",msg:"bp_msg",nameId:"bp_name",prefix:"university-id",back:mkBack({id:"bpb",pal:[["Red","#c0192a"],["Black","#111111"],["Cream","#f1e6d2"],["Navy","#1d2f5c"]]}),ready:function(){return ready;},draw:function(h){drawBP(bpx,bpopts(h));}});
+mkDownload({btn:"bp_dl",cv:"bp_cv",msg:"bp_msg",nameId:"bp_name",prefix:"university-id",back:mkBack({front:"bp_cv",id:"bpb",pal:[["Red","#c0192a"],["Black","#111111"],["Cream","#f1e6d2"],["Navy","#1d2f5c"]]}),ready:function(){return ready;},draw:function(h){drawBP(bpx,bpopts(h));}});
 
 
 /* ================= CARD 6: House Atreides credential (transparent PNG) ================= */
@@ -1121,34 +1182,62 @@ function drawDN(c,o){
 function dnopts(h){var p=dnPhoto.view();return{bg:dnBase,img:p.img,z:p.z,px:p.px,py:p.py,name:$("dn_name").value,hints:h};}
 function renderDN(){if(ready&&!$("v-dn").hidden)drawDN(dnx,dnopts(true));}
 $("dn_name").addEventListener("input",renderDN);
-mkDownload({btn:"dn_dl",cv:"dn_cv",msg:"dn_msg",nameId:"dn_name",prefix:"house-atreides-credential",back:mkBack({id:"dnb",pal:[["Red","#c0192a"],["Gold","#b58a3c"],["Sand","#d8c3a0"],["Dark","#2b1f17"]]}),ready:function(){return ready;},draw:function(h){drawDN(dnx,dnopts(h));}});
+mkDownload({btn:"dn_dl",cv:"dn_cv",msg:"dn_msg",nameId:"dn_name",prefix:"house-atreides-credential",back:mkBack({front:"dn_cv",id:"dnb",pal:[["Red","#c0192a"],["Gold","#b58a3c"],["Sand","#d8c3a0"],["Dark","#2b1f17"]]}),ready:function(){return ready;},draw:function(h){drawDN(dnx,dnopts(h));}});
 
 
 /* ================= back design (second PNG for every card except TVA) ================= */
-
 function bkLum(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255;}
+function bkRand(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function bkStar(c,cx,cy,R,color,inner){
+  var r=R*(inner||0.46);c.beginPath();
+  for(var i=0;i<10;i++){var rad=i%2?r:R,a=-Math.PI/2+i*Math.PI/5,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);if(i)c.lineTo(x,y);else c.moveTo(x,y);}
+  c.closePath();c.fillStyle=color;c.fill();
+}
+/* sparkle overlay: soft dots and little four-point glints, low opacity, spread over the whole card */
+function bkSparkle(c){
+  var rnd=bkRand(20261202),i;
+  for(i=0;i<170;i++){var x=rnd()*BKW,y=rnd()*BKH,s=1.5+rnd()*5;c.globalAlpha=0.12+rnd()*0.32;c.fillStyle="#ffffff";c.beginPath();c.arc(x,y,s,0,7);c.fill();}
+  for(i=0;i<26;i++){var gx=rnd()*BKW,gy=rnd()*BKH,gs=10+rnd()*16;c.globalAlpha=0.22+rnd()*0.22;c.fillStyle="#ffffff";
+    c.beginPath();c.moveTo(gx,gy-gs);c.quadraticCurveTo(gx,gy,gx+gs,gy);c.quadraticCurveTo(gx,gy,gx,gy+gs);c.quadraticCurveTo(gx,gy,gx-gs,gy);c.quadraticCurveTo(gx,gy,gx,gy-gs);c.fill();}
+  c.globalAlpha=1;
+}
+/* o = {color, text, sparkle (true/false), photo:{img,z,px,py}} */
 function drawBack(c,o){
   var W=c.canvas.width,H=c.canvas.height;
   c.setTransform(1,0,0,1,0,0);c.fillStyle=o.color;c.fillRect(0,0,W,H);
-  var light=bkLum(o.color)>0.6,ink=light?"#2a1d17":"#f4ead9";
+  var light=bkLum(o.color)>0.6,ink=light?"#2a1d17":"#f4ead9",cream=light?"#2a1d17":"#f3e8d2";
   c.setTransform(W/BKW,0,0,H/BKH,0,0);
-  /* big faint star behind the text */
-  var cx=800,cy=500,R=600,r=R*0.42;c.beginPath();
-  for(var i=0;i<10;i++){var rad=i%2?r:R,a=-Math.PI/2+i*Math.PI/5,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);if(i)c.lineTo(x,y);else c.moveTo(x,y);}
-  c.closePath();c.fillStyle=light?"rgba(255,255,255,0.10)":"rgba(255,255,255,0.07)";c.fill();
-  /* main text, shrinks to fit */
-  var txt=o.text||"Made for the obsessed",fs=170;
+  if(o.sparkle!==false)bkSparkle(c);
+  /* photo window, always under the two stars */
+  var P={x:230,y:145,w:1150,h:723},ph=o.photo||{};
+  c.save();c.beginPath();c.rect(P.x,P.y,P.w,P.h);c.clip();
+  if(ph.img){
+    var z=ph.z||1,px=(ph.px==null?50:ph.px),py=(ph.py==null?35:ph.py);
+    var s=Math.max(P.w/ph.img.width,P.h/ph.img.height)*z,dw=ph.img.width*s,dh=ph.img.height*s;
+    c.drawImage(ph.img,P.x-(dw-P.w)*px/100,P.y-(dh-P.h)*py/100,dw,dh);
+  }else{
+    var g=c.createLinearGradient(0,P.y,0,P.y+P.h);g.addColorStop(0,"#8a7f74");g.addColorStop(1,"#4f4740");
+    c.fillStyle=g;c.fillRect(P.x,P.y,P.w,P.h);
+    c.fillStyle="rgba(255,255,255,.6)";c.font='54px FCSerif, "Times New Roman", serif';c.textAlign="center";c.textBaseline="alphabetic";
+    c.fillText("Your photo",P.x+P.w/2,P.y+P.h/2+18);
+  }
+  c.restore();
+  /* the two stars, on top of the photo */
+  bkStar(c,230,145,70,cream);
+  bkStar(c,1380,868,64,cream);
+  /* text under the photo */
+  var txt=o.text||"Made for the obsessed",fs=66;
   c.font=fs+'px FCSerif, "Times New Roman", serif';
-  while(fs>40&&c.measureText(txt).width>1180){fs-=2;c.font=fs+'px FCSerif, "Times New Roman", serif';}
-  c.fillStyle=ink;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(txt,800,520);
-  /* attribution (fixed) */
-  c.font='56px FCSerif, "Times New Roman", serif';c.textAlign="right";c.fillText("-DRET",1340,640);
+  while(fs>30&&c.measureText(txt).width>1100){fs-=2;c.font=fs+'px FCSerif, "Times New Roman", serif';}
+  c.fillStyle=ink;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(txt,800,925);
+  /* attribution, fixed */
+  c.font='38px FCSerif, "Times New Roman", serif';c.textAlign="center";c.fillText("-DRET",1100,985);
   /* logo, top right */
-  if(BKLOGO){var lw=300,lh=Math.round(lw*BKLOGO.height/BKLOGO.width),lx=BKW-64-lw,ly=56;
+  if(BKLOGO){var lw=300,lh=Math.round(lw*BKLOGO.height/BKLOGO.width),lx=BKW-70-lw,ly=48;
     if(light){var oc=document.createElement("canvas");oc.width=lw;oc.height=lh;var oq=oc.getContext("2d");oq.drawImage(BKLOGO,0,0,lw,lh);oq.globalCompositeOperation="source-in";oq.fillStyle=ink;oq.fillRect(0,0,lw,lh);c.drawImage(oc,lx,ly);}
     else{c.drawImage(BKLOGO,lx,ly,lw,lh);}}
-  /* web address, bottom left (fixed) */
-  c.font='30px FCSerif, "Times New Roman", serif';c.textAlign="left";c.globalAlpha=0.7;c.fillStyle=ink;c.fillText("www.dretcard.com",48,960);c.globalAlpha=1;
+  /* web address, fixed */
+  c.font='30px FCSerif, "Times New Roman", serif';c.textAlign="left";c.globalAlpha=0.75;c.fillStyle=ink;c.fillText("www.dretcard.com",40,990);c.globalAlpha=1;
   c.setTransform(1,0,0,1,0,0);
 }
 function saveRaw(blob,name){
@@ -1158,17 +1247,36 @@ function saveRaw(blob,name){
     var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},3000);
   })();
 }
-/* builds the back panel: text box, colour swatches and preview. Returns the function that gives the current back settings */
+/* builds the back panel controls and returns the function that gives the current back settings */
+/* draws the front (left) and the back (right) side by side in the preview */
+var BKOFF=null;
+function bkSide(cv,cfg,state){
+  var c=cv.getContext("2d"),W=cv.width,H=cv.height,hw=W/2,pad=20,bx=pad,by=pad,bw=hw-2*pad,bh=H-2*pad;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.fillStyle="#f4f1ea";c.fillRect(0,0,W,H);
+  var fcv=cfg.front?$(cfg.front):null;
+  if(fcv&&fcv.width>0&&fcv.height>0){var s=Math.min(bw/fcv.width,bh/fcv.height),dw=fcv.width*s,dh=fcv.height*s;c.drawImage(fcv,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh);}
+  else{c.fillStyle="#dcd6c8";c.fillRect(bx,by,bw,bh);c.fillStyle="#6b6457";c.font='28px sans-serif';c.textAlign="center";c.fillText("Front appears here",hw/2,H/2);}
+  if(!BKOFF){BKOFF=document.createElement("canvas");BKOFF.width=BKW;BKOFF.height=BKH;}
+  drawBack(BKOFF.getContext("2d"),state);
+  var s2=Math.min(bw/BKW,bh/BKH),dw2=BKW*s2,dh2=BKH*s2;
+  c.drawImage(BKOFF,hw+bx+(bw-dw2)/2,by+(bh-dh2)/2,dw2,dh2);
+  c.fillStyle="#cfc6b3";c.fillRect(hw-1,0,2,H);
+  c.font='bold 22px sans-serif';c.textAlign="left";function chip(txt,x,y){var m=c.measureText(txt).width+18;c.fillStyle="rgba(255,255,255,.92)";c.beginPath();c.roundRect?c.roundRect(x,y,m,32,8):c.rect(x,y,m,32);c.fill();c.fillStyle="#3a2e22";c.fillText(txt,x+9,y+23);}chip("FRONT",12,10);chip("BACK",hw+12,10);
+}
+/* builds the back panel controls and returns the function that gives the current back settings */
 function mkBack(cfg){
-  var st={color:cfg.locked||cfg.pal[0][1]},tIn=$(cfg.id+"_t"),cv=$(cfg.id+"_cv"),sw=$(cfg.id+"_sw");
-  function state(){return{text:(tIn.value.trim()||"Made for the obsessed").replace(/\s+/g," "),color:st.color};}
-  function redraw(){if(cv&&BKLOGO!==undefined)drawBack(cv.getContext("2d"),state());}
+  var st={color:cfg.locked||cfg.pal[0][1],sparkle:true},tIn=$(cfg.id+"_t"),cv=$(cfg.id+"_cv"),sw=$(cfg.id+"_sw"),spk=$(cfg.id+"_spk");
+  function state(){return{text:(tIn.value.trim()||"Made for the obsessed").replace(/\s+/g," "),color:st.color,sparkle:st.sparkle,photo:bph.view()};}
+  function redraw(){if(cv)bkSide(cv,cfg,state());}
+  var bph=mkPhoto({file:cfg.id+"_file",adj:cfg.id+"_adj",zoom:cfg.id+"_zoom",px:cfg.id+"_px",py:cfg.id+"_py",rm:cfg.id+"_rm",msg:cfg.id+"_msg",redraw:redraw});
   if(tIn)tIn.addEventListener("input",redraw);
+  if(spk){spk.addEventListener("click",function(){st.sparkle=!st.sparkle;spk.textContent="Sparkle overlay: "+(st.sparkle?"On":"Off");spk.setAttribute("aria-pressed",st.sparkle?"true":"false");redraw();});}
   if(sw){if(cfg.locked){sw.hidden=true;}else{mkSwatches(sw,cfg.pal,function(i){st.color=cfg.pal[i][1];redraw();});}}
   BKREDRAW.push(redraw);
   return state;
 }
-
+document.addEventListener("input",function(){setTimeout(function(){BKREDRAW.forEach(function(f){f();});},0);});
+document.addEventListener("change",function(){setTimeout(function(){BKREDRAW.forEach(function(f){f();});},0);});
 /* ================= landing page tiles ================= */
 function drawTiles(){
   var off=document.createElement("canvas");off.width=TW;off.height=TH;
@@ -1197,7 +1305,7 @@ function route(){
   $("v-home").hidden=!!ed;
   Object.keys(VIEWS).forEach(function(k){$(VIEWS[k]).hidden=(k!==h);});
   nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
-  if(ed){renderT();renderF();renderV();renderFC();renderBP();renderDN();window.scrollTo(0,0);}
+  if(ed){renderT();renderF();renderV();renderFC();renderBP();renderDN();BKREDRAW.forEach(function(f){f();});window.scrollTo(0,0);}
   else{var e=h&&h!=="home"?$(h):null;if(e)e.scrollIntoView();else window.scrollTo(0,0);}
 }
 window.addEventListener("hashchange",route);
