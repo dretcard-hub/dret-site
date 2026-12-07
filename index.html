@@ -158,11 +158,15 @@ html.sky body{position:relative!important}
 @media (prefers-reduced-motion:reduce){.hcloud,.hbird,.hbird path{animation:none}}
 canvas.bkprev{width:100%;height:auto;display:block;border-radius:10px;margin-top:10px;box-shadow:0 6px 16px rgba(20,60,100,.18)}
 img.upthumb{display:block;max-width:200px;max-height:130px;border-radius:8px;margin:10px 0 4px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.sticky{position:relative}.sticky::after{content:"DRET · PREVIEW · PAY ₹9 TO DOWNLOAD";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-18deg);font:700 clamp(18px,3vw,34px) system-ui,sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.42);text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none;text-align:center;line-height:1.6;white-space:pre-wrap;border-radius:14px}
+canvas,img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hero{min-height:0!important}.hero .in{padding:72px max(20px,6vw) 36px!important}.sec{padding-top:36px!important}
+#payModal[hidden]{display:none!important}
 </style>
 
-<meta name="description" content="DRET is a free card maker. Pick a card design, add your own photo and details, and download a high-quality PNG or PDF. No sign-up needed.">
+<meta name="description" content="DRET is a card maker. Each card is ₹9. Pick a card design, add your own photo and details, and download a high-quality PNG or PDF. No sign-up needed.">
 <meta property="og:title" content="DRET - Make your own cards">
-<meta property="og:description" content="Free card maker. Pick a design, add your photo and details, and download it.">
+<meta property="og:description" content="Card maker. Each card is ₹9. Pick a design, add your photo and details.">
 <meta property="og:url" content="https://dretcard.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -188,57 +192,43 @@ img.upthumb{display:block;max-width:200px;max-height:130px;border-radius:8px;mar
     
     <div class="in">
       <h1>Make a card that's yours.</h1>
-      <p>Pick a design, add your photo and your details, and download it. It's free.</p>
+      <p>Pick a design, add your photo and your details, and download it. ₹9 per card.</p>
       <a class="cta" href="#cards">Browse cards</a>
     </div>
   </section>
 
-  <div class="adslot" style="max-width:980px;margin:24px auto;padding:0 16px;text-align:center">
-<script>
-(function(bcibv){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = bcibv || {};
-s.src = "\/\/unfoldedtrade.com\/byXKV.sodeG_l\/0OY\/WNcw\/AeVm\/9yutZwUTl-kqPCT\/cD2dN\/j\/Y\/1ANRDwEvtMNVzdYp2AN\/jWUk0UNAQm";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-</div>
-<section class="sec" id="cards">
+  <section class="sec" id="cards">
     <h2>Pick your card</h2>
     <p class="lead">Tap a card to start making yours. More cards are on the way.</p>
     <div class="tiles">
       <a class="tile" href="#travel" aria-label="Open the License of Travel card maker">
         <canvas id="tile" width="800" height="507" role="img" aria-label="License of Travel card preview"></canvas>
-        <div class="t"><strong>License of Travel</strong><span>Free</span></div>
+        <div class="t"><strong>License of Travel</strong><span>₹9</span></div>
         <small>Travel cards</small>
       </a>
       <a class="tile flat" href="#flirt" aria-label="Open the License to Flirt card maker">
         <canvas id="tile2" width="800" height="474" role="img" aria-label="License to Flirt card preview"></canvas>
-        <div class="t"><strong>License to Flirt</strong><span>Free</span></div>
+        <div class="t"><strong>License to Flirt</strong><span>₹9</span></div>
         <small>Fun cards</small>
       </a>
       <a class="tile flat" href="#tva" aria-label="Open the TVA card maker">
         <canvas id="tile3" width="800" height="603" role="img" aria-label="TVA card front and back preview"></canvas>
-        <div class="t"><strong>TVA Card</strong><span>Free</span></div>
+        <div class="t"><strong>TVA Card</strong><span>₹9</span></div>
         <small>Front + back, print quality</small>
       </a>
       <a class="tile flat" href="#fc" aria-label="Open the Fight Club card maker">
         <canvas id="tile4" width="800" height="505" role="img" aria-label="Fight Club card preview"></canvas>
-        <div class="t"><strong>Fight Club Card</strong><span>Free</span></div>
+        <div class="t"><strong>Fight Club Card</strong><span>₹9</span></div>
         <small>Transparent PNG</small>
       </a>
       <a class="tile flat" href="#bp" aria-label="Open the BLACKPINK University ID card maker">
         <canvas id="tile5" width="800" height="527" role="img" aria-label="BLACKPINK University ID card preview"></canvas>
-        <div class="t"><strong>University ID Card</strong><span>Free</span></div>
+        <div class="t"><strong>University ID Card</strong><span>₹9</span></div>
         <small>Your name, your photo</small>
       </a>
       <a class="tile flat" href="#dn" aria-label="Open the House Atreides credential maker">
         <canvas id="tile6" width="800" height="503" role="img" aria-label="House Atreides credential preview"></canvas>
-        <div class="t"><strong>House Credential</strong><span>Free</span></div>
+        <div class="t"><strong>House Credential</strong><span>₹9</span></div>
         <small>Name and photo</small>
       </a>
     </div>
@@ -261,7 +251,7 @@ l.parentNode.insertBefore(s, l);
   <div class="ed">
     <a class="back" href="#cards">&larr; All cards</a>
     <h1>License of Travel</h1>
-    <p class="sub">Add your photo and details. Your card updates as you type. Download it for free.</p>
+    <p class="sub">Add your photo and details. Your card updates as you type. Pay ₹9 to download it.</p>
     <div class="grid">
       <div class="sticky"><canvas id="cv" width="1600" height="1014" role="img" aria-label="Live card preview"></canvas></div>
       <div>
@@ -303,7 +293,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="btns"><button class="b" id="dl" type="button">Download card (PNG)</button><button class="b alt" id="reset" type="button">Reset</button></div>
+          <div class="btns"><button class="b" id="dl" type="button">Pay ₹9 to download</button><button class="b alt" id="reset" type="button">Reset</button></div>
           <p id="msg" role="status" aria-live="polite"></p>
           <p class="note">Your photo and details stay on your own device. This is a fun novelty card, not a real ID.</p>
         </div>
@@ -316,7 +306,7 @@ l.parentNode.insertBefore(s, l);
   <div class="ed">
     <a class="back" href="#cards">&larr; All cards</a>
     <h1>License to Flirt</h1>
-    <p class="sub">Add your photo and type your own words. Your card updates as you type. Download it for free.</p>
+    <p class="sub">Add your photo and type your own words. Your card updates as you type. Pay ₹9 to download it.</p>
     <div class="grid">
       <div class="sticky"><canvas id="fl_cv" width="1580" height="937" role="img" aria-label="Live card preview"></canvas></div>
       <div>
@@ -361,7 +351,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="btns"><button class="b" id="fl_dl" type="button">Download card (PNG)</button><button class="b alt" id="fl_reset" type="button">Reset</button></div>
+          <div class="btns"><button class="b" id="fl_dl" type="button">Pay ₹9 to download</button><button class="b alt" id="fl_reset" type="button">Reset</button></div>
           <p id="fl_msg" role="status" aria-live="polite" style="min-height:1.4em;margin:10px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <p class="note">Your photo and details stay on your own device. This is a fun novelty card, not a real ID.</p>
         </div>
@@ -391,7 +381,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="bigbtn"><button class="b" id="tva_png" type="button">Download PNG (front + back)</button><button class="b alt" id="tva_pdf" type="button">Download PDF (2 pages)</button></div>
+          <div class="bigbtn"><button class="b" id="tva_png" type="button">Pay ₹9 to download</button><button class="b alt" id="tva_pdf" type="button">Pay ₹9 to download</button></div>
           <p id="tva_msg" role="status" aria-live="polite" style="min-height:1.4em;margin:10px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <p class="note">PNG gives two files: the front, then the back. PDF has the front on page 1 and the back on page 2. Both have transparent corners and are made at high resolution, about 2000 x 3250 pixels per side, so they print sharply at standard ID card size (54 x 86 mm).</p>
           <p class="note">Your photo stays on your own device. This is a fan-made novelty card, not a real ID. TVA and Time Variance Authority belong to Marvel and Disney, and this site is not affiliated with them.</p>
@@ -446,7 +436,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="btns"><button class="b" id="fc_dl" type="button">Download PNG (transparent)</button></div>
+          <div class="btns"><button class="b" id="fc_dl" type="button">Pay ₹9 to download</button></div>
           <p id="fc_msg" role="status" aria-live="polite" style="min-height:1.4em;margin:10px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <p class="note">Your photo stays on your own device. This is a fan-made novelty card, not a real ID. Fight Club is a trademark of its owners and this site is not affiliated with them.</p>
         </div>
@@ -505,7 +495,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="btns"><button class="b" id="bp_dl" type="button">Download PNG (transparent)</button></div>
+          <div class="btns"><button class="b" id="bp_dl" type="button">Pay ₹9 to download</button></div>
           <p id="bp_msg" role="status" aria-live="polite" style="min-height:1.4em;margin:10px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <p class="note">Your photo stays on your own device. This is a novelty card, not a real ID.</p>
         </div>
@@ -555,7 +545,7 @@ l.parentNode.insertBefore(s, l);
         </div>
         <div class="panel">
           <h2>Download</h2>
-          <div class="btns"><button class="b" id="dn_dl" type="button">Download PNG (transparent)</button></div>
+          <div class="btns"><button class="b" id="dn_dl" type="button">Pay ₹9 to download</button></div>
           <p id="dn_msg" role="status" aria-live="polite" style="min-height:1.4em;margin:10px 0 0;font-size:.9rem;color:var(--muted)"></p>
           <p class="note">Your photo stays on your own device. This is a fan-made novelty card, not a real ID. Dune is a trademark of its owners and this site is not affiliated with them.</p>
         </div>
@@ -624,23 +614,21 @@ l.parentNode.insertBefore(s, l);
   </div>
 </main>
 
-<div class="adslot" style="max-width:980px;margin:24px auto;padding:0 16px;text-align:center">
-<script>
-(function(nhys){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = nhys || {};
-s.src = "\/\/unfoldedtrade.com\/b-XVVbsGd.GUl-0mYrWncx\/oeXmh9\/ulZ\/UClmk\/PnTwcM2fNbjcYM1uMBDtkstzN\/zzY\/2rNUjJUpxGMDwK";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
+<div id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmTitle" style="position:fixed;inset:0;background:rgba(20,30,40,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px">
+  <div style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+    <h2 id="pmTitle" style="margin:0 0 8px">Pay ₹9</h2>
+    <p class="note" style="margin:0 0 12px">Enter your email. The payment receipt and your card will be linked to it.</p>
+    <input id="pmEmail" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9d3dc;border-radius:10px;font-size:1rem">
+    <p id="pmMsg" role="status" aria-live="polite" style="min-height:1.4em;margin:8px 0;color:#b00020;font-size:.92rem"></p>
+    <div class="btns">
+      <button class="b" id="pmGo" type="button">Continue to payment – ₹9</button>
+      <button class="b alt" id="pmCancel" type="button">Cancel</button>
+    </div>
+  </div>
 </div>
 
 <footer>
-  <div><a class="brand" href="#home">DRET</a><p>Make your own cards and download them free. Novelty cards only, not real IDs.</p></div>
+  <div><a class="brand" href="#home">DRET</a><p>Make your own cards for ₹9 each. Novelty cards only, not real IDs.</p></div>
   <nav aria-label="Footer"><a href="#home">Home</a><a href="#cards">Cards</a><a href="#how">How it works</a></nav>
 <p class="note" style="margin-top:8px">Contact: <a href="mailto:dretcard@gmail.com">dretcard@gmail.com</a></p>
 <p class="note"><a href="#contact">Contact page</a> &middot; <a href="#refund">Refund policy</a> &middot; <a href="#terms">Terms and conditions</a></p></footer>
@@ -1277,6 +1265,50 @@ function mkBack(cfg){
 }
 document.addEventListener("input",function(){setTimeout(function(){BKREDRAW.forEach(function(f){f();});},0);});
 document.addEventListener("change",function(){setTimeout(function(){BKREDRAW.forEach(function(f){f();});},0);});
+/* ===== paid downloads: one ₹9 payment link per card (paste the links here) ===== */
+var PAY_LINKS={travel:"",flirt:"",fc:"",bp:"",dn:"",tva:""};
+var PAY_PRICE_TXT="₹9";
+var FN_URL="https://dret-site.netlify.app/.netlify/functions/create-order";
+var payState={key:"",name:""};
+function payClick(key,name){
+  payState={key:key,name:name};
+  $("pmTitle").textContent="Pay ₹"+PAY_PRICE_TXT.replace("₹","")+" for "+name;
+  $("pmMsg").textContent="";
+  $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
+  $("payModal").hidden=false;
+  setTimeout(function(){$("pmEmail").focus();},50);
+}
+function closePay(){$("payModal").hidden=true;}
+function startPayment(){
+  var email=$("pmEmail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("pmMsg").textContent="Please enter a valid email address.";return;}
+  $("pmGo").disabled=true;$("pmGo").textContent="Please wait...";$("pmMsg").textContent="";
+  fetch(FN_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:payState.key,email:email})})
+    .then(function(r){return r.text();})
+    .then(function(txt){
+      var d;try{d=JSON.parse(txt);}catch(e){d={ok:false,msg:"Something went wrong. Please try again."};}
+      if(d.ok&&d.payment_url){location.href=d.payment_url;return;}
+      $("pmMsg").textContent=d.msg||"Could not start the payment. Please try again.";
+      $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
+    })
+    .catch(function(){
+      $("pmMsg").textContent="Could not reach the payment page. Check your connection and try again.";
+      $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
+    });
+}
+$("pmGo").addEventListener("click",startPayment);
+$("pmCancel").addEventListener("click",closePay);
+$("pmEmail").addEventListener("keydown",function(e){if(e.key==="Enter")startPayment();});
+$("payModal").addEventListener("click",function(e){if(e.target.id==="payModal")closePay();});
+/* stop the save/copy image menu on card images and previews */
+document.addEventListener("contextmenu",function(e){var el=e.target;if(el&&(el.tagName==="CANVAS"||el.tagName==="IMG"))e.preventDefault();});
+document.addEventListener("dragstart",function(e){if(e.target&&(e.target.tagName==="CANVAS"||e.target.tagName==="IMG"))e.preventDefault();});
+/* every download button becomes a ₹9 payment button (runs before the old download code) */
+[["dl","travel","License of Travel"],["fl_dl","flirt","License to Flirt"],["fc_dl","fc","Fight Club Card"],["bp_dl","bp","University ID Card"],["dn_dl","dn","House Atreides Credential"],["tva_png","tva","TVA Card"],["tva_pdf","tva","TVA Card"]].forEach(function(b){
+  var el=document.getElementById(b[0]);if(!el)return;
+  el.textContent="Pay ₹9 to download";
+  el.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();payClick(b[1],b[2]);},true);
+});
 /* ================= landing page tiles ================= */
 function drawTiles(){
   var off=document.createElement("canvas");off.width=TW;off.height=TH;
@@ -1322,18 +1354,6 @@ Promise.all([Promise.all(TB.map(function(b){return load(b[2]);})),Promise.all(FB
 });
 })();
 
-</script>
-<script>
-(function(xhnokm){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = xhnokm || {};
-s.src = "\/\/troubled-entertainment.com\/cTDo9F6.bO2O5HlpSAW-Qs9oNfzFYH3JMYDTINxfNJyt0\/3BNWj\/c\/wnMcjiI\/xt";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
 </script>
 </body>
 </html>
