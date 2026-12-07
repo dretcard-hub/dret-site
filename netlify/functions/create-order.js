@@ -50,7 +50,8 @@ exports.handler = async (event) => {
     return reply(400, { ok: false, msg: "Please enter a valid email address." }, origin);
   }
 
-  const orderId = "DRET" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+  // numeric order id, as in the CuroPay sample: time in milliseconds plus 3 random digits
+  const orderId = String(Date.now()) + String(Math.floor(100 + Math.random() * 900));
 
   let res, text;
   try {
@@ -78,5 +79,7 @@ exports.handler = async (event) => {
   if (res.status === 200 && r.status === true && r.payment_url) {
     return reply(200, { ok: true, payment_url: r.payment_url, order_id: orderId }, origin);
   }
-  return reply(400, { ok: false, msg: r.msg || "Could not create the payment. Please try again." }, origin);
+  // pass on CuroPay's own reason (no secrets are included)
+  const reason = r.msg || ("CuroPay replied with HTTP " + res.status + " and no payment link.");
+  return reply(400, { ok: false, msg: "CuroPay: " + reason }, origin);
 };
