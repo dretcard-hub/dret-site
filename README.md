@@ -35,3 +35,5 @@ The site is static, so it can be hosted for free on GitHub Pages, Netlify, Fireb
 ## Disclaimer
 
 This is a fan-made novelty project. The cards are not real identification documents. Any names, characters or brands that appear are the property of their respective owners, and this project is not affiliated with them.
+
+                     
