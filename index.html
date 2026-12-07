@@ -1283,7 +1283,7 @@ function startPayment(){
   var email=$("pmEmail").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("pmMsg").textContent="Please enter a valid email address.";return;}
   $("pmGo").disabled=true;$("pmGo").textContent="Please wait...";$("pmMsg").textContent="";
-  fetch(FN_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:payState.key,email:email})})
+  fetch(FN_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({card:payState.key,email:email})})
     .then(function(r){return r.text();})
     .then(function(txt){
       var d;try{d=JSON.parse(txt);}catch(e){d={ok:false,msg:"Something went wrong. Please try again."};}
