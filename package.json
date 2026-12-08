@@ -1,0 +1,7 @@
+{
+  "name": "dret-site",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "latest"
+  }
+}
