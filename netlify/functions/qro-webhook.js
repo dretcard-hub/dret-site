@@ -1,6 +1,6 @@
 // QROPay webhook: QROPay calls this after a payment. We check the Secret Key and the status,
 // then mark the order as paid. The buyer's page asks order-status whether it is paid.
-const { getStore } = require("@netlify/blobs");
+const { getStore, connectLambda } = require("@netlify/blobs");
 const crypto = require("crypto");
 
 function parseBody(event) {
@@ -16,6 +16,7 @@ function sameSecret(a, b) {
 }
 
 exports.handler = async (event) => {
+  if (typeof connectLambda === "function") connectLambda(event);   // connect this function to Netlify storage
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "POST only" };
   const expected = process.env.QROPAY_SECRET;
   if (!expected) return { statusCode: 500, body: "not configured" };
