@@ -691,7 +691,9 @@ function mkPhoto(p){
   return st;
 }
 
+var DLREG={};
 function mkDownload(p){
+  DLREG[p.btn]=p;
   $(p.btn).addEventListener("click",function(){
     if(!p.ready()){$(p.msg).textContent="The card is still loading. Please wait a few seconds and try again. If it keeps happening, reload the page.";return;}
     var msg=function(s){$(p.msg).textContent=s;};
@@ -1279,22 +1281,89 @@ function payClick(key,name){
   setTimeout(function(){$("pmEmail").focus();},50);
 }
 function closePay(){$("payModal").hidden=true;}
+var KEY_BTN={travel:"dl",flirt:"fl_dl",fc:"fc_dl",bp:"bp_dl",dn:"dn_dl"};
+var STATUS_URL="https://dret-site.netlify.app/.netlify/functions/order-status";
+/* small storage on this phone for the finished files, keyed by order id */
+function idbOpen(){return new Promise(function(res,rej){var r=indexedDB.open("dret",1);r.onupgradeneeded=function(){r.result.createObjectStore("orders");};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function idbPut(key,val){return idbOpen().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("orders","readwrite");tx.objectStore("orders").put(val,key);tx.oncomplete=function(){res();};tx.onerror=function(){rej(tx.error);};});});}
+function idbGet(key){return idbOpen().then(function(db){return new Promise(function(res,rej){var rq=db.transaction("orders","readonly").objectStore("orders").get(key);rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){rej(rq.error);};});});}
+/* the same front (and back) PNG files the download button would have made */
+function cardFiles(p){
+  return new Promise(function(resolve,reject){
+    p.draw(false);
+    $(p.cv).toBlob(function(front){
+      p.draw(true);
+      if(!front){reject(new Error("front"));return;}
+      var slug=((($(p.nameId)||{}).value||"card").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))||"card";
+      var files=[{name:p.prefix+"-"+slug+".png",blob:front}];
+      if(!p.back){resolve(files);return;}
+      var bs=p.back(),bk=document.createElement("canvas");bk.width=BKW;bk.height=BKH;drawBack(bk.getContext("2d"),bs);
+      bk.toBlob(function(back){if(back)files.push({name:p.prefix+"-"+slug+"-back.png",blob:back});resolve(files);},"image/png");
+    },"image/png");
+  });
+}
+function tvaFiles(){
+  return Promise.all([toBlob(tvaSide("front"),"image/png"),toBlob(tvaSide("back"),"image/png")]).then(function(b){
+    return [{name:"tva-card-front.png",blob:b[0]},{name:"tva-card-back.png",blob:b[1]}];
+  });
+}
 function startPayment(){
   var email=$("pmEmail").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("pmMsg").textContent="Please enter a valid email address.";return;}
-  $("pmGo").disabled=true;$("pmGo").textContent="Please wait...";$("pmMsg").textContent="";
-  fetch(FN_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({card:payState.key,email:email})})
-    .then(function(r){return r.text();})
-    .then(function(txt){
-      var d;try{d=JSON.parse(txt);}catch(e){d={ok:false,msg:"Something went wrong. Please try again."};}
-      if(d.ok&&d.payment_url){location.href=d.payment_url;return;}
-      $("pmMsg").textContent=d.msg||"Could not start the payment. Please try again.";
-      $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
-    })
-    .catch(function(){
-      $("pmMsg").textContent="Could not reach the payment page. Check your connection and try again.";
-      $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
-    });
+  $("pmGo").disabled=true;$("pmGo").textContent="Please wait...";$("pmMsg").textContent="Preparing your card...";
+  var build=payState.key==="tva"?tvaFiles():cardFiles(DLREG[KEY_BTN[payState.key]]);
+  build.then(function(files){
+    $("pmMsg").textContent="Opening payment...";
+    return fetch(FN_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({card:payState.key,email:email})})
+      .then(function(r){return r.text();})
+      .then(function(txt){
+        var d;try{d=JSON.parse(txt);}catch(e){d={ok:false,msg:"Something went wrong. Please try again."};}
+        if(!(d.ok&&d.payment_url))throw new Error(d.msg||"Could not start the payment. Please try again.");
+        return idbPut(String(d.order_id),{files:files,card:payState.name,created:Date.now()}).then(function(){
+          try{localStorage.setItem("dret_pending",String(d.order_id));}catch(e){}
+          location.href=d.payment_url;
+        });
+      });
+  }).catch(function(err){
+    $("pmMsg").textContent=(err&&err.message&&err.message!=="front")?err.message:"Could not prepare your card. Please try again.";
+    $("pmGo").disabled=false;$("pmGo").textContent="Continue to payment – ₹9";
+  });
+}
+/* ----- after payment: wait for the confirmation, then download ----- */
+function saveBlob(blob,name){var u=URL.createObjectURL(blob);var a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},8000);}
+function thanksBox(){
+  var b=document.getElementById("thanksBox");
+  if(!b){b=document.createElement("div");b.id="thanksBox";b.style.cssText="position:fixed;inset:0;background:rgba(20,30,40,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:16px";
+    b.innerHTML='<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px;text-align:center"><h2 id="thTitle" style="margin:0 0 8px">Confirming your payment…</h2><p id="thMsg" class="note" style="margin:0 0 14px">Please keep this page open.</p><div id="thBtns" class="btns" style="justify-content:center"></div></div>';
+    document.body.appendChild(b);}
+  b.hidden=false;return b;
+}
+function setThanks(title,msg,buttons){
+  thanksBox();$("thTitle").textContent=title;$("thMsg").textContent=msg;
+  var box=$("thBtns");box.innerHTML="";
+  (buttons||[]).forEach(function(x){var el=document.createElement("button");el.className="b"+(x.alt?" alt":"");el.type="button";el.textContent=x.label;el.addEventListener("click",x.fn);box.appendChild(el);});
+}
+function showFiles(rec){
+  if(!rec||!rec.files){setThanks("Payment confirmed","Your payment is confirmed, but the card file is not on this phone. Send your payment reference on WhatsApp and we will send your PNG.",[]);return;}
+  var btns=rec.files.map(function(f){return{label:"Download "+(f.name.indexOf("back")>-1?"back":"front")+" PNG",fn:function(){saveBlob(f.blob,f.name);}};});
+  setThanks("Payment confirmed ✓","Your PNG is ready. It will download now. If it doesn't, tap the buttons below.",btns);
+  rec.files.forEach(function(f,i){setTimeout(function(){saveBlob(f.blob,f.name);},700+i*1000);});
+}
+function pollPaid(id,tries){
+  fetch(STATUS_URL+"?id="+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
+    if(d.paid){return idbGet(id).then(showFiles);}
+    if(tries<60){setTimeout(function(){pollPaid(id,tries+1);},3000);return;}
+    setThanks("Not confirmed yet","Your payment is not confirmed yet. Tap Check again. If you paid and it still isn't confirmed after a few minutes, send your payment reference on WhatsApp.",[{label:"Check again",fn:function(){setThanks("Confirming your payment…","Checking again...",[]);pollPaid(id,0);}}]);
+  }).catch(function(){if(tries<60)setTimeout(function(){pollPaid(id,tries+1);},3000);});
+}
+function checkThanks(){
+  var q=new URLSearchParams(location.search);
+  if(!q.has("thanks")&&!q.has("txn_id")&&!q.has("client_txn_id"))return;
+  var id=q.get("client_txn_id")||q.get("order_id")||"";
+  if(!id){try{id=localStorage.getItem("dret_pending")||"";}catch(e){}}
+  if(!id){setThanks("Payment received?","We could not find your order on this phone. Send your payment reference on WhatsApp and we will send your PNG.",[]);return;}
+  setThanks("Confirming your payment…","Please keep this page open. This takes a few seconds.",[]);
+  pollPaid(id,0);
 }
 $("pmGo").addEventListener("click",startPayment);
 $("pmCancel").addEventListener("click",closePay);
@@ -1349,7 +1418,7 @@ Promise.all([Promise.all(TB.map(function(b){return load(b[2]);})),Promise.all(FB
   return Promise.all([document.fonts.load("41px FCSerif","Aa"),document.fonts.load("bold 58px FCMono","A"),document.fonts.load("40px FCCJK","\u4e00"),document.fonts.load("56px HandBold","Aa"),document.fonts.load("63px SigFont","Aa"),document.fonts.load("500 27px FlirtCaslon","Aa"),document.fonts.load("700 22px FlirtCaslon","Aa"),document.fonts.load("700 80px FlirtPlayfair","Aa")]);
 }).catch(function(){}).then(function(){
   ready=tbgs.length===TB.length&&fbgs.length===FB.length&&!!fov&&!!fmask&&!!tmask&&!!tvaFront&&!!tvaBack&&!!fcBase&&!!bpBase&&!!dnBase;
-  if(ready)drawTiles();BKREDRAW.forEach(function(f){f();});
+  if(ready)drawTiles();BKREDRAW.forEach(function(f){f();});checkThanks();
   route();
 });
 })();
