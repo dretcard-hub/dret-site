@@ -35,7 +35,7 @@ exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") return reply(204, {}, origin);
   if (event.httpMethod !== "POST") return reply(405, { ok: false, msg: "Use POST." }, origin);
 
-  const key = process.env.CUROPAY_KEY;
+  const key = process.env.QROPAY_KEY;
   if (!key) return reply(500, { ok: false, msg: "Payment is not set up yet. Please try again later." }, origin);
 
   let data;
