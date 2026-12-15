@@ -22,6 +22,14 @@ exports.handler = async (event) => {
   if (!expected) return { statusCode: 500, body: "not configured" };
 
   const d = parseBody(event);
+
+  // diagnostic line for the logs: field names and status only, never the secret itself
+  console.log("WEBHOOK received fields=" + Object.keys(d).join(",") +
+    " order_id=" + (d.order_id || "MISSING") +
+    " status=" + (d.status || "MISSING") +
+    " secret_matches=" + sameSecret(d.secretKey, expected) +
+    " secret_present=" + (d.secretKey ? "yes" : "no"));
+
   if (!d.order_id || !sameSecret(d.secretKey, expected)) return { statusCode: 401, body: "invalid" };
   if (String(d.status).toLowerCase() !== "success") return { statusCode: 200, body: "ignored" };
 
